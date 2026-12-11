@@ -1,5 +1,6 @@
 package com.o2.template;
 
+import android.content.Context;
 import android.content.res.AssetManager;
 
 /**
@@ -18,10 +19,18 @@ public final class NativeBridge {
      * Called once from {@link GLView.Renderer#onSurfaceChanged} after the EGL/GLES2
      * context is live. Passes all state the native side needs to bootstrap.
      */
-    public static native void init(AssetManager assetManager,
+    public static native void init(Context activity,
+                                   AssetManager assetManager,
                                    String dataPath,
                                    int width,
                                    int height);
+
+    /**
+     * The activity went to the background ({@link MainActivity#onPause}) or came back ({@link MainActivity#onResume}),
+     * on the UI thread: the GL thread stops by itself, the sound is stopped here.
+     */
+    public static native void pause();
+    public static native void resume();
 
     /** Called every frame from {@link GLView.Renderer#onDrawFrame}. */
     public static native void step();

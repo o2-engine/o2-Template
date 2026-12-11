@@ -87,6 +87,7 @@ public final class MainActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         super.onPause();
+        NativeBridge.pause();
         glView.onPause();
     }
 
@@ -94,5 +95,6 @@ public final class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         glView.onResume();
+        NativeBridge.resume();
     }
 }

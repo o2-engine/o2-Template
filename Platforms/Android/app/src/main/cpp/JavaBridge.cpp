@@ -51,6 +51,7 @@ extern "C" JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void* /*reserved*/)
 extern "C" JNIEXPORT void JNICALL
 Java_com_o2_template_NativeBridge_init(JNIEnv* env,
                                          jclass  /*clazz*/,
+                                         jobject jActivity,
                                          jobject jAssetManager,
                                          jstring jDataPath,
                                          jint    width,
@@ -75,6 +76,7 @@ Java_com_o2_template_NativeBridge_init(JNIEnv* env,
                         width, height, dataPath.Data());
 
     o2::AndroidPlatform::SetJVM(gJavaVM);
+    o2::AndroidPlatform::SetActivity(env->NewGlobalRef(jActivity));
     o2::AndroidPlatform::SetAssetManager(assetManager);
     o2::AndroidPlatform::SetDataPath(dataPath);
     o2::AndroidPlatform::SetResolution(o2::Vec2I(width, height));
@@ -87,6 +89,18 @@ Java_com_o2_template_NativeBridge_init(JNIEnv* env,
     gApp->Initialize();
     O2LIBS_START;
     gApp->Launch();
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_o2_template_NativeBridge_pause(JNIEnv* /*env*/, jclass /*clazz*/)
+{
+    o2::AndroidPlatform::SetPaused(true);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_o2_template_NativeBridge_resume(JNIEnv* /*env*/, jclass /*clazz*/)
+{
+    o2::AndroidPlatform::SetPaused(false);
 }
 
 extern "C" JNIEXPORT void JNICALL
