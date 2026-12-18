@@ -17,6 +17,8 @@ void GameApplication::OnStarted()
 	o2Application.SetWindowSize(Vec2I(1280, 800));
 
 	O2LIBS_START;
+	o2Debug.Log("o2 Template " + o2Build.GetDisplayVersion() + ", store " + o2Build.GetStoreName() +
+				", services " + o2Build.GetEnvironment());
 
 	// The main scene shows a deferred 3D layer with a 2D overlay on top;
 	// the same scene is opened by the editor
@@ -39,11 +41,14 @@ void GameApplication::Restart()
 
 void GameApplication::OnUpdate(float dt)
 {
-	o2Application.windowCaption = String("o2 Template") +
+	o2Application.windowCaption = String("o2 Template ") + o2Build.GetDisplayVersion() +
 		"; FPS: " + (String)((int)o2Time.GetFPS());
 }
 
 void GameApplication::OnDraw()
 {
 	o2Render.camera = Camera::Default();
+
+	// A web store hides its own loading screen once the game draws
+	o2StoreSdk.LoadingFinished();
 }

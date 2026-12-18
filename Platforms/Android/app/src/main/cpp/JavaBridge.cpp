@@ -16,6 +16,7 @@
 #include <android/log.h>
 
 #include "GameApplication.h"
+#include "Platform/Device.h"
 #include "o2/O2.h"
 #include "o2/Application/Application.h"
 #include "o2/Application/Input.h"
@@ -142,4 +143,22 @@ Java_com_o2_template_NativeBridge_touchUp(JNIEnv* /*env*/, jclass /*clazz*/,
 {
     if (gApp)
         o2Input.OnCursorReleased(static_cast<o2::CursorId>(pointerId));
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_o2_template_NativeBridge_thermalStatus(JNIEnv* /*env*/, jclass /*clazz*/, jint status)
+{
+    Device::SetPlatformThermalStatus(status);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_o2_template_NativeBridge_thermalHeadroom(JNIEnv* /*env*/, jclass /*clazz*/, jfloat headroom)
+{
+    Device::SetPlatformThermalHeadroom(headroom);
+}
+
+extern "C" JNIEXPORT void JNICALL
+Java_com_o2_template_NativeBridge_displayRate(JNIEnv* /*env*/, jclass /*clazz*/, jfloat rate)
+{
+    Device::SetPlatformDisplayRate(rate);
 }

@@ -7,6 +7,6 @@
   "gradient": ["#4facfe", "#7367f0"],
   "description": "A small WebAssembly game built on the o2 engine.",
 
-  "version": "1.0",
+  "version": "1.0.0",
   "build": 1
 }

@@ -42,4 +42,13 @@ public final class NativeBridge {
 
     /** The safe area from {@link MainActivity}: the cutout, the bars on screen, the rounded corners, in pixels. */
     public static native void safeArea(float left, float top, float right, float bottom);
+
+    /** The thermal status of the device (PowerManager.THERMAL_STATUS_*), from {@link MainActivity}. */
+    public static native void thermalStatus(int status);
+
+    /** The thermal headroom forecast for 10 s (PowerManager.getThermalHeadroom), NaN when unknown. */
+    public static native void thermalHeadroom(float headroom);
+
+    /** The refresh rate the display runs at now, from {@link MainActivity}. */
+    public static native void displayRate(float rate);
 }
