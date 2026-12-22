@@ -99,6 +99,10 @@ Versions tab offers each store's newest package for download. A web store's page
 (the template calls it once the game draws), `GameplayStarted()` and `GameplayStopped()` reach the store from C++ and
 from scripts (`o2libs.Store`).
 
+Purchases for real money are `o2libs.Purchases` ([README](o2libs/Modules/Purchases/README.md): what to set up in the
+consoles, how to try it). The game gives it the products and hands out what is paid; an `Assets/Purchases.json` turns the
+game's ids into the stores' ones, without it they are the same.
+
 ### Web editor
 
 The editor itself also builds for the browser: `cmake --preset wasm-editor` +
